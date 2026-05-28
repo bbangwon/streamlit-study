@@ -1,7 +1,11 @@
 import datetime
 
+import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
+import plotly.express as px
 import streamlit as st
+from PIL import Image
 
 # Streamlit 앱의 제목과 설명을 작성합니다.
 st.header("이것은 헤더입니다.")
@@ -70,3 +74,24 @@ elif country == "미국":
 elif country == "일본":
     city = st.selectbox("도시를 선택하세요.", ["도쿄", "오사카", "교토"])
 st.write(f"선택된 국가: {country}, 선택된 도시: {city}")
+
+
+# 파일 업로드 기능을 사용하여 이미지를 업로드하고 표시합니다.
+uploaded_file = st.file_uploader("이미지 파일을 업로드해주세요", type=["jpg", "png"])
+if uploaded_file is not None:
+    image = Image.open(uploaded_file)
+    st.image(image, caption="업로드된 이미지")
+
+# 간단한 선 그래프를 그립니다.
+x = np.linspace(0, 10, 30)
+y = np.sin(x)
+
+fig, ax = plt.subplots(figsize=(10, 6))
+ax.plot(x, y)
+st.pyplot(fig)
+
+# Plotly Express를 사용하여 산점도를 그립니다.
+df = px.data.iris()
+
+fig = px.scatter(df, x="sepal_width", y="sepal_length", color="species")
+st.plotly_chart(fig)
